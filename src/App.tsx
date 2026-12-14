@@ -151,7 +151,6 @@ export function App() {
               libraryId={activeLibraryId}
               channel={channel}
               lastShelved={shelf.last_shelved}
-              sampleNote={shelf.sample_note}
               onLibrary={setLibraryId}
               onChannel={setChannel}
             />

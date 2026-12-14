@@ -13,7 +13,6 @@ interface MastheadProps {
   libraryId: string;
   channel: Channel;
   lastShelved: string;
-  sampleNote: string;
   onLibrary: (id: string) => void;
   onChannel: (channel: Channel) => void;
 }
@@ -23,7 +22,6 @@ export function Masthead({
   libraryId,
   channel,
   lastShelved,
-  sampleNote,
   onLibrary,
   onChannel,
 }: MastheadProps) {
@@ -50,9 +48,8 @@ export function Masthead({
           <div className="shelved-stamp">
             <span>Last shelved</span>
             <strong>{shelvedLabel(lastShelved)}</strong>
-            <em>sample data</em>
+            <em>Updates daily</em>
           </div>
-          <p className="sample-note">{sampleNote}</p>
         </div>
       </div>
       <h1>

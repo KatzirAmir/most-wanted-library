@@ -164,7 +164,7 @@ export function CheckoutDrawer({ shelf, title, listing, onClose }: CheckoutDrawe
               <span>Date due</span>
               <span>Date due</span>
             </div>
-            <p className="esc-hint">Esc closes the slip. The date is an estimate from the sample count.</p>
+            <p className="esc-hint">Esc closes the slip. The date due is estimated from this count.</p>
           </article>
         </div>
       </div>

@@ -6,10 +6,9 @@ export function Footer() {
         shelf are those day counts divided by seven.
       </p>
       <p>
-        GitHub Actions republishes this site every morning. The scheduled run fetches the public Libby
-        and BiblioCommons catalogs, then rewrites the shelf. The stamp in the header says when the count
-        is still the bundled sample. When a catalog omits the hold queue, copies currently checked out
-        stand in as a lower bound.
+        The shelf is updated daily from the public Libby and BiblioCommons catalogs. The stamp is the date
+        of that count. When a branch does not publish the hold queue, copies checked out are the lower
+        bound.
       </p>
       <p className="quiet">Set in Fraunces, Plus Jakarta Sans, and IBM Plex Mono.</p>
     </footer>

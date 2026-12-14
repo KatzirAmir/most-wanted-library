@@ -59,11 +59,23 @@ jobs:
         run: python pipeline/fetch_snapshots.py
 
       - name: Build the shelf JSON
+        id: metrics
         if: github.event_name != 'push' && steps.fetch.outcome == 'success'
-        run: duckdb -c ".read pipeline/build_metrics.sql"
+        run: |
+          cp public/data/silicon_valley_latest.json /tmp/shelf-previous.json
+          duckdb -c ".read pipeline/build_metrics.sql"
+          python3 - << 'PY'
+          import json, shutil, sys
+          new = json.load(open("public/data/silicon_valley_latest.json"))
+          titles = new.get("titles") or []
+          print("titles", len(titles), "shelved", new.get("last_shelved"))
+          if len(titles) < 40:
+              shutil.copy("/tmp/shelf-previous.json", "public/data/silicon_valley_latest.json")
+              sys.exit(2)
+          PY
 
       - name: Commit the refreshed shelf
-        if: github.event_name != 'push' && steps.fetch.outcome == 'success'
+        if: github.event_name != 'push' && steps.fetch.outcome == 'success' && steps.metrics.outcome == 'success'
         run: |
           git config user.name "shelf-refresh"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

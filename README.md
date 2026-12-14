@@ -4,7 +4,7 @@ Silicon Valley Edition. An editorial shelf of the books readers are waiting for 
 
 The site is published with GitHub Pages from this repository. A push to `main` rebuilds the page. Every morning, Pacific time, GitHub Actions fetches the public catalogs, commits the new shelf, and deploys again.
 
-Until that first successful pull, the page shows the labeled sample shelf in `public/data/silicon_valley_latest.json`. The header stamp says so.
+The header stamp is the date of the latest shelf count. The page says the shelf updates daily.
 
 The address is [katziramir.github.io/most-wanted-library](https://katziramir.github.io/most-wanted-library/). GitHub Pages on a private repository needs GitHub Pro; on the free plan the repository has to be public before the site will answer.
 
