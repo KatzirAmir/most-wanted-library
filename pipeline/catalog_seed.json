@@ -1,0 +1,861 @@
+{
+  "popular": [
+    {
+      "id": "james",
+      "title": "James",
+      "author": "Percival Everett",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780385550369",
+      "heat": 11,
+      "pace": "surge",
+      "spike": "Prize longlist"
+    },
+    {
+      "id": "demon-copperhead",
+      "title": "Demon Copperhead",
+      "author": "Barbara Kingsolver",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780063251922",
+      "heat": 9,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "intermezzo",
+      "title": "Intermezzo",
+      "author": "Sally Rooney",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780374602635",
+      "heat": 12,
+      "pace": "surge",
+      "spike": "New release drop"
+    },
+    {
+      "id": "heaven-earth",
+      "title": "The Heaven & Earth Grocery Store",
+      "author": "James McBride",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780593422946",
+      "heat": 8,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "tomorrow",
+      "title": "Tomorrow, and Tomorrow, and Tomorrow",
+      "author": "Gabrielle Zevin",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780593321201",
+      "heat": 10,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "the-women",
+      "title": "The Women",
+      "author": "Kristin Hannah",
+      "genre": "Fiction",
+      "mood": "Historical",
+      "isbn": "9781250178633",
+      "heat": 9,
+      "pace": "surge",
+      "spike": "Book club wave"
+    },
+    {
+      "id": "fourth-wing",
+      "title": "Fourth Wing",
+      "author": "Rebecca Yarros",
+      "genre": "Fiction",
+      "mood": "Fantasy",
+      "isbn": "9781649374042",
+      "heat": 13,
+      "pace": "surge",
+      "spike": "BookTok wave"
+    },
+    {
+      "id": "iron-flame",
+      "title": "Iron Flame",
+      "author": "Rebecca Yarros",
+      "genre": "Fiction",
+      "mood": "Fantasy",
+      "isbn": "9781649374172",
+      "heat": 12,
+      "pace": "surge",
+      "spike": "BookTok wave"
+    },
+    {
+      "id": "yellowface",
+      "title": "Yellowface",
+      "author": "R.F. Kuang",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780063250833",
+      "heat": 8,
+      "pace": "cool",
+      "spike": "Essay afterlife"
+    },
+    {
+      "id": "ministry-of-time",
+      "title": "The Ministry of Time",
+      "author": "Kaliane Bradley",
+      "genre": "Fiction",
+      "mood": "Speculative",
+      "isbn": "9781668045145",
+      "heat": 9,
+      "pace": "surge",
+      "spike": "Quiet surge"
+    },
+    {
+      "id": "martyr",
+      "title": "Martyr!",
+      "author": "Kaveh Akbar",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780593537619",
+      "heat": 7,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "north-woods",
+      "title": "North Woods",
+      "author": "Daniel Mason",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780593597033",
+      "heat": 8,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "playground",
+      "title": "Playground",
+      "author": "Richard Powers",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781324086031",
+      "heat": 7,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "god-of-the-woods",
+      "title": "The God of the Woods",
+      "author": "Liz Moore",
+      "genre": "Fiction",
+      "mood": "Thriller",
+      "isbn": "9780593418918",
+      "heat": 10,
+      "pace": "surge",
+      "spike": "Summer spike"
+    },
+    {
+      "id": "creation-lake",
+      "title": "Creation Lake",
+      "author": "Rachel Kushner",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781982116521",
+      "heat": 6,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "wedding-people",
+      "title": "The Wedding People",
+      "author": "Alison Espach",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781250899576",
+      "heat": 8,
+      "pace": "surge",
+      "spike": "Book club wave"
+    },
+    {
+      "id": "hail-mary",
+      "title": "Project Hail Mary",
+      "author": "Andy Weir",
+      "genre": "Fiction",
+      "mood": "Speculative",
+      "isbn": "9780593135204",
+      "heat": 11,
+      "pace": "surge",
+      "spike": "Adaptation rumor"
+    },
+    {
+      "id": "lessons",
+      "title": "Lessons in Chemistry",
+      "author": "Bonnie Garmus",
+      "genre": "Fiction",
+      "mood": "Historical",
+      "isbn": "9780385547345",
+      "heat": 8,
+      "pace": "cool",
+      "spike": null
+    },
+    {
+      "id": "pachinko",
+      "title": "Pachinko",
+      "author": "Min Jin Lee",
+      "genre": "Fiction",
+      "mood": "Historical",
+      "isbn": "9781455563937",
+      "heat": 7,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "bee-sting",
+      "title": "The Bee Sting",
+      "author": "Paul Murray",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780374600303",
+      "heat": 6,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "anxious",
+      "title": "The Anxious Generation",
+      "author": "Jonathan Haidt",
+      "genre": "Nonfiction",
+      "mood": "Science",
+      "isbn": "9780593655030",
+      "heat": 12,
+      "pace": "surge",
+      "spike": "Podcast buzz"
+    },
+    {
+      "id": "chip-war",
+      "title": "Chip War",
+      "author": "Chris Miller",
+      "genre": "Nonfiction",
+      "mood": "Technology",
+      "isbn": "9781982172008",
+      "heat": 13,
+      "pace": "surge",
+      "spike": "Founder picks"
+    },
+    {
+      "id": "elon-musk",
+      "title": "Elon Musk",
+      "author": "Walter Isaacson",
+      "genre": "Nonfiction",
+      "mood": "Technology",
+      "isbn": "9781982181284",
+      "heat": 10,
+      "pace": "cool",
+      "spike": null
+    },
+    {
+      "id": "sweetgrass",
+      "title": "Braiding Sweetgrass",
+      "author": "Robin Wall Kimmerer",
+      "genre": "Nonfiction",
+      "mood": "Science",
+      "isbn": "9781571313560",
+      "heat": 8,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "creative-act",
+      "title": "The Creative Act",
+      "author": "Rick Rubin",
+      "genre": "Nonfiction",
+      "mood": "Essays",
+      "isbn": "9780593652886",
+      "heat": 7,
+      "pace": "cool",
+      "spike": null
+    },
+    {
+      "id": "atomic-habits",
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "genre": "Nonfiction",
+      "mood": "Science",
+      "isbn": "9780735211292",
+      "heat": 9,
+      "pace": "cool",
+      "spike": null
+    },
+    {
+      "id": "co-intelligence",
+      "title": "Co-Intelligence",
+      "author": "Ethan Mollick",
+      "genre": "Nonfiction",
+      "mood": "Technology",
+      "isbn": "9780593716717",
+      "heat": 11,
+      "pace": "surge",
+      "spike": "Syllabus season"
+    },
+    {
+      "id": "nexus",
+      "title": "Nexus",
+      "author": "Yuval Noah Harari",
+      "genre": "Nonfiction",
+      "mood": "Technology",
+      "isbn": "9780593734223",
+      "heat": 8,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "crying",
+      "title": "Crying in H Mart",
+      "author": "Michelle Zauner",
+      "genre": "Nonfiction",
+      "mood": "Memoir",
+      "isbn": "9780525657743",
+      "heat": 7,
+      "pace": "steady",
+      "spike": null
+    },
+    {
+      "id": "four-thousand",
+      "title": "Four Thousand Weeks",
+      "author": "Oliver Burkeman",
+      "genre": "Nonfiction",
+      "mood": "Essays",
+      "isbn": "9780374159122",
+      "heat": 6,
+      "pace": "steady",
+      "spike": null
+    }
+  ],
+  "lonely": [
+    {
+      "title": "Cold Enough for Snow",
+      "author": "Jessica Au",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9786584568440"
+    },
+    {
+      "title": "Checkout 19",
+      "author": "Claire-Louise Bennett",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780593420508"
+    },
+    {
+      "title": "Pond",
+      "author": "Claire-Louise Bennett",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781799972037"
+    },
+    {
+      "title": "Assembly",
+      "author": "Natasha Brown",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780316268264"
+    },
+    {
+      "title": "Several People Are Typing",
+      "author": "Calvin Kasulke",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780385547253"
+    },
+    {
+      "title": "Everyone in This Room Will Someday Be Dead",
+      "author": "Emily Austin",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781982181925"
+    },
+    {
+      "title": "Interesting Facts about Space",
+      "author": "Emily Austin",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781668014257"
+    },
+    {
+      "title": "The Rabbit Hutch",
+      "author": "Tess Gunty",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780861547210"
+    },
+    {
+      "title": "Biography of X",
+      "author": "Catherine Lacey",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780374606176"
+    },
+    {
+      "title": "Pew",
+      "author": "Catherine Lacey",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781799767657"
+    },
+    {
+      "title": "Weather",
+      "author": "Jenny Offill",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780385351102"
+    },
+    {
+      "title": "Dept. of Speculation",
+      "author": "Jenny Offill",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781847088734"
+    },
+    {
+      "title": "The Friend",
+      "author": "Sigrid Nunez",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780735219441"
+    },
+    {
+      "title": "Matrix",
+      "author": "Lauren Groff",
+      "genre": "Fiction",
+      "mood": "Historical",
+      "isbn": "9780593453735"
+    },
+    {
+      "title": "The Vaster Wilds",
+      "author": "Lauren Groff",
+      "genre": "Fiction",
+      "mood": "Historical",
+      "isbn": "9780593418390"
+    },
+    {
+      "title": "Leaving the Atocha Station",
+      "author": "Ben Lerner",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781847086891"
+    },
+    {
+      "title": "10:04",
+      "author": "Ben Lerner",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781250081339"
+    },
+    {
+      "title": "Outline",
+      "author": "Rachel Cusk",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781250081544"
+    },
+    {
+      "title": "Transit",
+      "author": "Rachel Cusk",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780374278625"
+    },
+    {
+      "title": "Kudos",
+      "author": "Rachel Cusk",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9786556921228"
+    },
+    {
+      "title": "Second Place",
+      "author": "Rachel Cusk",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780374279226"
+    },
+    {
+      "title": "Drive Your Plow Over the Bones of the Dead",
+      "author": "Olga Tokarczuk",
+      "genre": "Fiction",
+      "mood": "Thriller",
+      "isbn": "9780525541332"
+    },
+    {
+      "title": "When We Cease to Understand the World",
+      "author": "Benjamín Labatut",
+      "genre": "Fiction",
+      "mood": "Speculative",
+      "isbn": "9781681375663"
+    },
+    {
+      "title": "Trust Exercise",
+      "author": "Susan Choi",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781250318831"
+    },
+    {
+      "title": "The Collected Schizophrenias",
+      "author": "Esmé Weijun Wang",
+      "genre": "Nonfiction",
+      "mood": "Memoir",
+      "isbn": "9781555978273"
+    },
+    {
+      "title": "Breasts and Eggs",
+      "author": "Mieko Kawakami",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781609455873"
+    },
+    {
+      "title": "All the Lovers in the Night",
+      "author": "Mieko Kawakami",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781609456993"
+    },
+    {
+      "title": "There's No Such Thing as an Easy Job",
+      "author": "Kikuko Tsumura",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781635576917"
+    },
+    {
+      "title": "The Nakano Thrift Shop",
+      "author": "Hiromi Kawakami",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781609453992"
+    },
+    {
+      "title": "Territory of Light",
+      "author": "Yuko Tsushima",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780374273217"
+    },
+    {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa",
+      "genre": "Fiction",
+      "mood": "Speculative",
+      "isbn": "9781529966510"
+    },
+    {
+      "title": "Earthlings",
+      "author": "Sayaka Murata",
+      "genre": "Fiction",
+      "mood": "Speculative",
+      "isbn": "9780802157003"
+    },
+    {
+      "title": "Life Ceremony",
+      "author": "Sayaka Murata",
+      "genre": "Fiction",
+      "mood": "Speculative",
+      "isbn": "9781783787371"
+    },
+    {
+      "title": "The Emissary",
+      "author": "Yoko Tawada",
+      "genre": "Fiction",
+      "mood": "Speculative",
+      "isbn": "9788433906243"
+    },
+    {
+      "title": "Scattered All Over the Earth",
+      "author": "Yoko Tawada",
+      "genre": "Fiction",
+      "mood": "Speculative",
+      "isbn": "9780811229296"
+    },
+    {
+      "title": "Pitch Dark",
+      "author": "Renata Adler",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780349100623"
+    },
+    {
+      "title": "Bluets",
+      "author": "Maggie Nelson",
+      "genre": "Nonfiction",
+      "mood": "Essays",
+      "isbn": "9781933517407"
+    },
+    {
+      "title": "The Argonauts",
+      "author": "Maggie Nelson",
+      "genre": "Nonfiction",
+      "mood": "Memoir",
+      "isbn": "9781555977351"
+    },
+    {
+      "title": "The Possessed",
+      "author": "Elif Batuman",
+      "genre": "Nonfiction",
+      "mood": "Essays",
+      "isbn": "9782823602159"
+    },
+    {
+      "title": "Census",
+      "author": "Jesse Ball",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781783783755"
+    },
+    {
+      "title": "The Divers' Game",
+      "author": "Jesse Ball",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780062676108"
+    },
+    {
+      "title": "Lanny",
+      "author": "Max Porter",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781974947867"
+    },
+    {
+      "title": "Shy",
+      "author": "Max Porter",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781666636208"
+    },
+    {
+      "title": "Treacle Walker",
+      "author": "Alan Garner",
+      "genre": "Fiction",
+      "mood": "Fantasy",
+      "isbn": "9780008477790"
+    },
+    {
+      "title": "The Living Mountain",
+      "author": "Nan Shepherd",
+      "genre": "Nonfiction",
+      "mood": "Essays",
+      "isbn": "9780900015403"
+    },
+    {
+      "title": "Open City",
+      "author": "Teju Cole",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780812980097"
+    },
+    {
+      "title": "Every Day Is for the Thief",
+      "author": "Teju Cole",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9783446247727"
+    },
+    {
+      "title": "Known and Strange Things",
+      "author": "Teju Cole",
+      "genre": "Nonfiction",
+      "mood": "Essays",
+      "isbn": "9783446252943"
+    },
+    {
+      "title": "The Rings of Saturn",
+      "author": "W. G. Sebald",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780811213783"
+    },
+    {
+      "title": "Austerlitz",
+      "author": "W. G. Sebald",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780375504839"
+    },
+    {
+      "title": "Minor Detail",
+      "author": "Adania Shibli",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9788416537570"
+    },
+    {
+      "title": "Private Rites",
+      "author": "Julia Armfield",
+      "genre": "Fiction",
+      "mood": "Speculative",
+      "isbn": "9781420521771"
+    },
+    {
+      "title": "Our Wives Under the Sea",
+      "author": "Julia Armfield",
+      "genre": "Fiction",
+      "mood": "Speculative",
+      "isbn": "9781529017250"
+    },
+    {
+      "title": "Natural Beauty",
+      "author": "Ling Ling Huang",
+      "genre": "Fiction",
+      "mood": "Thriller",
+      "isbn": "9780593472927"
+    },
+    {
+      "title": "Life in Code",
+      "author": "Ellen Ullman",
+      "genre": "Nonfiction",
+      "mood": "Technology",
+      "isbn": "9781250181695"
+    },
+    {
+      "title": "What Tech Calls Thinking",
+      "author": "Adrian Daub",
+      "genre": "Nonfiction",
+      "mood": "Technology",
+      "isbn": "9780374538644"
+    },
+    {
+      "title": "Abolish Silicon Valley",
+      "author": "Wendy Liu",
+      "genre": "Nonfiction",
+      "mood": "Technology",
+      "isbn": "9781912248704"
+    },
+    {
+      "title": "Monsters",
+      "author": "Claire Dederer",
+      "genre": "Nonfiction",
+      "mood": "Essays",
+      "isbn": "9780525655114"
+    },
+    {
+      "title": "The Journalist and the Murderer",
+      "author": "Janet Malcolm",
+      "genre": "Nonfiction",
+      "mood": "Essays",
+      "isbn": "9781862076372"
+    },
+    {
+      "title": "The Silent Woman",
+      "author": "Janet Malcolm",
+      "genre": "Nonfiction",
+      "mood": "Essays",
+      "isbn": "9781862077331"
+    },
+    {
+      "title": "The Cost of Living",
+      "author": "Deborah Levy",
+      "genre": "Nonfiction",
+      "mood": "Memoir",
+      "isbn": "9780241977569"
+    },
+    {
+      "title": "Swimming Home",
+      "author": "Deborah Levy",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781620401699"
+    },
+    {
+      "title": "I Who Have Never Known Men",
+      "author": "Jacqueline Harpman",
+      "genre": "Fiction",
+      "mood": "Speculative",
+      "isbn": "9781945492600"
+    },
+    {
+      "title": "Paradais",
+      "author": "Fernanda Melchor",
+      "genre": "Fiction",
+      "mood": "Thriller",
+      "isbn": "9789028451445"
+    },
+    {
+      "title": "The Soul of a New Machine",
+      "author": "Tracy Kidder",
+      "genre": "Nonfiction",
+      "mood": "Technology",
+      "isbn": "9781478939597"
+    },
+    {
+      "title": "The Timeless Way of Building",
+      "author": "Christopher Alexander",
+      "genre": "Nonfiction",
+      "mood": "Essays",
+      "isbn": "9780195024029"
+    },
+    {
+      "title": "Telephone",
+      "author": "Percival Everett",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781644450222"
+    },
+    {
+      "title": "Dr. No",
+      "author": "Percival Everett",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781644451915"
+    },
+    {
+      "title": "Satantango",
+      "author": "László Krasznahorkai",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781848877658"
+    },
+    {
+      "title": "Baron Wenckheim's Homecoming",
+      "author": "László Krasznahorkai",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780811226653"
+    },
+    {
+      "title": "Optic Nerve",
+      "author": "María Gainza",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9781665123778"
+    },
+    {
+      "title": "Interior Chinatown",
+      "author": "Charles Yu",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780307907196"
+    },
+    {
+      "title": "Days of Distraction",
+      "author": "Alexandra Chang",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780062951809"
+    },
+    {
+      "title": "Nightbitch",
+      "author": "Rachel Yoder",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780385547765"
+    },
+    {
+      "title": "Blue Sisters",
+      "author": "Coco Mellors",
+      "genre": "Fiction",
+      "mood": "Literary",
+      "isbn": "9780593723784"
+    }
+  ]
+}

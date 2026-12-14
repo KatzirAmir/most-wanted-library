@@ -1,0 +1,55 @@
+# TEMPLATE — daily shelf refresh
+# This workflow is a template for a once-a-day public-catalog pull.
+# It does not use secrets or personal tokens. The OverDrive and
+# BiblioCommons endpoints in pipeline/fetch_snapshots.py are unauthenticated.
+# Leave the schedule in place only if you want the shelf to refresh itself.
+# The fetch is rate-limited; do not add a tighter cron.
+
+name: Daily shelf refresh
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 13 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-shelf-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install DuckDB CLI
+        run: |
+          curl -fsSL -o /tmp/duckdb.zip https://github.com/duckdb/duckdb/releases/download/v1.2.2/duckdb_cli-linux-amd64.zip
+          unzip -o /tmp/duckdb.zip -d /tmp/duckdb-cli
+          sudo mv /tmp/duckdb-cli/duckdb /usr/local/bin/duckdb
+          duckdb -c "SELECT version();"
+
+      - name: Fetch public catalog snapshots
+        run: python pipeline/fetch_snapshots.py
+
+      - name: Build the shelf JSON
+        run: duckdb -c ".read pipeline/build_metrics.sql"
+
+      - name: Commit the refreshed shelf
+        run: |
+          git config user.name "shelf-refresh"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots public/data/silicon_valley_latest.json
+          if git diff --cached --quiet; then
+            echo "No shelf changes."
+          else
+            git commit -m "Refresh the Silicon Valley shelf"
+            git push
+          fi
