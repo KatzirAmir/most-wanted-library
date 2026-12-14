@@ -9,8 +9,7 @@ const PILLS: { id: PillId; label: string }[] = [
   { id: "fiction", label: "Fiction" },
   { id: "nonfiction", label: "Nonfiction" },
   { id: "ebook", label: "eBook" },
-  { id: "audiobook", label: "Audiobook" },
-  { id: "print", label: "Hardcover/Print" },
+  { id: "book", label: "Book" },
   { id: "shorter", label: "Shorter Line Nearby" },
 ];
 

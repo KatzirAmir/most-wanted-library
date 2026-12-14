@@ -182,7 +182,7 @@ def libby_url(key: str) -> str:
         "perPage": str(LIBBY_PAGE),
         "page": "1",
         "sort": "mostpopular",
-        "format": "ebook-overdrive,audiobook-overdrive",
+        "format": "ebook-overdrive",
     })
     return f"https://thunder.api.overdrive.com/v2/libraries/{key}/media?{query}"
 
@@ -191,12 +191,9 @@ def parse_libby(payload: dict) -> list[dict]:
     items = []
     for raw in payload.get("items") or []:
         kind = (raw.get("type") or {}).get("id")
-        if kind == "ebook":
-            fmt = "libby_ebook"
-        elif kind == "audiobook":
-            fmt = "libby_audiobook"
-        else:
+        if kind != "ebook":
             continue
+        fmt = "libby_ebook"
         copies = int(raw.get("ownedCopies") or 0)
         holds = raw.get("holdsCount")
         if copies <= 0 or holds is None or int(holds) <= 0:
@@ -271,14 +268,8 @@ def explicit_holds(availability: dict) -> int | None:
     return None
 
 
-def physical_binding(info: dict) -> str:
-    blob = " ".join(
-        str(info.get(key) or "")
-        for key in ("edition", "format", "callNumber", "title", "subtitle")
-    ).lower()
-    if "paperback" in blob or "pbk" in blob or "softcover" in blob:
-        return "physical_paperback"
-    return "physical_hardcover"
+def physical_binding(_info: dict) -> str:
+    return "physical_book"
 
 
 def parse_physical(state: dict) -> tuple[list[dict], list[dict]]:

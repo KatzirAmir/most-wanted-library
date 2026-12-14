@@ -5,7 +5,8 @@
 --   duckdb -c ".read pipeline/build_metrics.sql"
 --
 -- Reads data/snapshots/*.json (the last 14 days ending on the newest file),
--- normalizes a title across Libby and physical editions, and writes waits as
+-- normalizes a title across the eBook and the physical book (audiobooks are
+-- dropped; hardcover and paperback collapse into one book), and writes waits as
 --   Libby    weeks = (holds / copies) * 14 / 7
 --   Physical weeks = (holds / copies) * 21 / 7
 -- Plus a 14-day hold sparkline, the 7-day hold change, and the cross-city
@@ -47,7 +48,9 @@ WHERE f.date BETWEEN b.min_d AND b.max_d
   AND item.active_holds IS NOT NULL
   AND item.format IN (
       'libby_ebook',
-      'libby_audiobook',
+      'ebook',
+      'physical_book',
+      'book',
       'physical_hardcover',
       'physical_paperback'
   );
@@ -65,7 +68,10 @@ SELECT
     title,
     author,
     isbn,
-    format,
+    CASE
+        WHEN format IN ('libby_ebook', 'ebook') THEN 'libby_ebook'
+        ELSE 'physical_book'
+    END AS format,
     CASE WHEN genre = 'Nonfiction' THEN 'Nonfiction' ELSE 'Fiction' END AS genre,
     coalesce(nullif(mood, ''), 'Literary') AS mood,
     copies_owned,
@@ -73,7 +79,8 @@ SELECT
 FROM observed
 WHERE title IS NOT NULL AND title <> '';
 
--- One row per title, library, format, and day. Prefer the row with more holds.
+-- One eBook and one book per title, library, and day.
+-- Print editions are summed so a hardcover and a paperback are a single book.
 CREATE OR REPLACE TEMP TABLE daily_raw AS
 SELECT
     date,
@@ -85,8 +92,8 @@ SELECT
     arg_max(isbn, active_holds) AS isbn,
     arg_max(genre, active_holds) AS genre,
     arg_max(mood, active_holds) AS mood,
-    arg_max(copies_owned, active_holds) AS copies_owned,
-    max(active_holds) AS active_holds
+    sum(copies_owned) AS copies_owned,
+    sum(active_holds) AS active_holds
 FROM keyed
 GROUP BY date, library_id, title_key, format;
 
@@ -263,8 +270,7 @@ SELECT
         isbn,
         CASE
             WHEN isbn IS NULL OR isbn = '' THEN 0
-            WHEN format = 'physical_hardcover' THEN 4
-            WHEN format = 'physical_paperback' THEN 3
+            WHEN format = 'physical_book' THEN 4
             WHEN format = 'libby_ebook' THEN 2
             ELSE 1
         END

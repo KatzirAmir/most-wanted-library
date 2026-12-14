@@ -2,17 +2,10 @@ import type { Channel, FormatId, Listing, ShelfEntry, ShelfFile, TitleRecord } f
 import { fold } from "./format";
 
 export type SortKey = "wait" | "jump" | "holds" | "ratio";
-export type PillId =
-  | "surging"
-  | "fiction"
-  | "nonfiction"
-  | "ebook"
-  | "audiobook"
-  | "print"
-  | "shorter";
+export type PillId = "surging" | "fiction" | "nonfiction" | "ebook" | "book" | "shorter";
 
 const GENRE_PILLS = new Set<PillId>(["fiction", "nonfiction"]);
-const FORMAT_PILLS = new Set<PillId>(["ebook", "audiobook", "print"]);
+const FORMAT_PILLS = new Set<PillId>(["ebook", "book"]);
 
 export function inChannel(format: FormatId, channel: Channel): boolean {
   if (channel === "all") return true;
@@ -40,15 +33,24 @@ function byWait(a: ShelfEntry, b: ShelfEntry): number {
   return b.listing.est_wait_weeks - a.listing.est_wait_weeks || a.title.title.localeCompare(b.title.title);
 }
 
+function onePerTitle(entries: ShelfEntry[], prefer: (a: ShelfEntry, b: ShelfEntry) => number): ShelfEntry[] {
+  const chosen = new Map<string, ShelfEntry>();
+  for (const entry of entries) {
+    const current = chosen.get(entry.title.id);
+    if (!current || prefer(entry, current) < 0) chosen.set(entry.title.id, entry);
+  }
+  return [...chosen.values()];
+}
+
 export function topShelf(entries: ShelfEntry[], count = 12): ShelfEntry[] {
-  return [...entries].sort(byWait).slice(0, count);
+  return onePerTitle(entries, byWait).sort(byWait).slice(0, count);
 }
 
 export function moverList(entries: ShelfEntry[], count = 5): ShelfEntry[] {
-  return [...entries]
-    .filter((entry) => entry.listing.holds_delta_7d > 0)
-    .sort((a, b) => b.listing.holds_delta_7d - a.listing.holds_delta_7d || byWait(a, b))
-    .slice(0, count);
+  const rising = entries.filter((entry) => entry.listing.holds_delta_7d > 0);
+  const byJump = (a: ShelfEntry, b: ShelfEntry) =>
+    b.listing.holds_delta_7d - a.listing.holds_delta_7d || byWait(a, b);
+  return onePerTitle(rising, byJump).sort(byJump).slice(0, count);
 }
 
 export interface RoomStats {
@@ -114,8 +116,7 @@ export function filterLedger(
       const format = entry.listing.format;
       const matches =
         (formatOn.includes("ebook") && format === "libby_ebook") ||
-        (formatOn.includes("audiobook") && format === "libby_audiobook") ||
-        (formatOn.includes("print") && format.startsWith("physical"));
+        (formatOn.includes("book") && format === "physical_book");
       if (!matches) return false;
     }
     return true;

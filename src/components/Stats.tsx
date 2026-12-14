@@ -9,8 +9,8 @@ interface StatsProps {
 export function Stats({ stats, libraryName }: StatsProps) {
   const gapSentence = stats.gap
     ? stats.gap.libbyLonger
-      ? `Libby waits average ${stats.gap.ratio.toFixed(1)}× longer than physical copies here.`
-      : `Print waits average ${(1 / stats.gap.ratio).toFixed(1)}× longer than Libby here.`
+      ? `eBook waits average ${stats.gap.ratio.toFixed(1)}× longer than the books on the shelf here.`
+      : `Books on the shelf wait average ${(1 / stats.gap.ratio).toFixed(1)}× longer than the eBooks here.`
     : "Not enough of both formats on this card to compare.";
   const gapFigure = stats.gap
     ? `${(stats.gap.libbyLonger ? stats.gap.ratio : 1 / stats.gap.ratio).toFixed(1)}×`
@@ -53,7 +53,7 @@ export function Stats({ stats, libraryName }: StatsProps) {
           )}
         </article>
         <article className="stat">
-          <h3>Libby vs print gap</h3>
+          <h3>eBook vs book</h3>
           <p className="stat-figure">{gapFigure}</p>
           <p className="stat-meta">{gapSentence}</p>
         </article>

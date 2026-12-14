@@ -1,8 +1,4 @@
-export type FormatId =
-  | "libby_ebook"
-  | "libby_audiobook"
-  | "physical_hardcover"
-  | "physical_paperback";
+export type FormatId = "libby_ebook" | "physical_book";
 
 export type Channel = "all" | "libby" | "physical";
 

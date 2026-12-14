@@ -67,13 +67,13 @@ export function CheckoutDrawer({ shelf, title, listing, onClose }: CheckoutDrawe
   const onLibby = listing.format.startsWith("libby");
   let shortcut = "This edition is the only one on the local card.";
   if (onLibby && printCopy) {
-    shortcut = `${weeksText(listing.est_wait_weeks)} wks on Libby — or pick up the print copy in ${weeksText(printCopy.est_wait_weeks)} wks.`;
+    shortcut = `${weeksText(listing.est_wait_weeks)} wks as an eBook — or the book on the shelf in ${weeksText(printCopy.est_wait_weeks)} wks.`;
   } else if (!onLibby && libby) {
-    shortcut = `${weeksText(libby.est_wait_weeks)} wks on Libby — or pick up the print copy in ${weeksText(listing.est_wait_weeks)} wks.`;
+    shortcut = `${weeksText(libby.est_wait_weeks)} wks as an eBook — or the book on the shelf in ${weeksText(listing.est_wait_weeks)} wks.`;
   } else if (onLibby) {
-    shortcut = `${weeksText(listing.est_wait_weeks)} wks on Libby. No print copy is on this shelf.`;
+    shortcut = `${weeksText(listing.est_wait_weeks)} wks as an eBook. No book is on this shelf.`;
   } else {
-    shortcut = `The print copy is ${weeksText(listing.est_wait_weeks)} wks out. Libby does not have it in this queue.`;
+    shortcut = `The book is ${weeksText(listing.est_wait_weeks)} wks out. There is no eBook in this queue.`;
   }
 
   return (

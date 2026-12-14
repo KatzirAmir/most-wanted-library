@@ -6,26 +6,15 @@ export function weeksText(weeks: number): string {
 }
 
 export function formatLabel(format: FormatId): string {
-  switch (format) {
-    case "libby_ebook":
-      return "eBook";
-    case "libby_audiobook":
-      return "Audiobook";
-    case "physical_hardcover":
-      return "Hardcover";
-    case "physical_paperback":
-      return "Paperback";
-  }
+  return format === "libby_ebook" ? "eBook" : "Book";
 }
 
-export function channelMark(format: FormatId): "Libby" | "Print" {
-  return format.startsWith("libby") ? "Libby" : "Print";
+export function channelMark(format: FormatId): "eBook" | "Book" {
+  return format === "libby_ebook" ? "eBook" : "Book";
 }
 
 export function shelfKind(format: FormatId): string {
-  if (format === "libby_ebook") return "eBook";
-  if (format === "libby_audiobook") return "Audiobook";
-  return "Physical shelf";
+  return format === "libby_ebook" ? "eBook" : "Book";
 }
 
 export function waitTone(weeks: number): "long" | "short" | "mid" {

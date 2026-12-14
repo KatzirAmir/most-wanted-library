@@ -114,34 +114,33 @@ TASTE = {
 
 FORMATS = (
     "libby_ebook",
-    "libby_audiobook",
-    "physical_hardcover",
-    "physical_paperback",
+    "physical_book",
 )
 
 # (library, title id, format) -> (copies, holds). Applied after the model
 # so each reading room has a long line and a fought-over single copy.
+# One eBook and one book per title. No audiobooks, no split print editions.
 OVERRIDES = {
-    ("palo-alto", "chip-war", "libby_audiobook"): (4, 72),
+    ("palo-alto", "chip-war", "libby_ebook"): (6, 96),
     ("palo-alto", "co-intelligence", "libby_ebook"): (1, 13),
-    ("palo-alto", "james", "physical_hardcover"): (4, 36),
-    ("palo-alto", "sweetgrass", "physical_hardcover"): (1, 8),
-    ("san-jose", "fourth-wing", "libby_audiobook"): (8, 112),
+    ("palo-alto", "james", "physical_book"): (4, 36),
+    ("palo-alto", "sweetgrass", "physical_book"): (1, 8),
+    ("san-jose", "fourth-wing", "libby_ebook"): (8, 112),
     ("san-jose", "iron-flame", "libby_ebook"): (1, 12),
-    ("san-jose", "fourth-wing", "physical_hardcover"): (8, 64),
-    ("san-jose", "the-women", "physical_hardcover"): (1, 7),
+    ("san-jose", "fourth-wing", "physical_book"): (8, 64),
+    ("san-jose", "the-women", "physical_book"): (1, 7),
     ("sunnyvale", "chip-war", "libby_ebook"): (3, 51),
-    ("sunnyvale", "co-intelligence", "libby_audiobook"): (1, 11),
-    ("sunnyvale", "chip-war", "physical_hardcover"): (3, 24),
-    ("sunnyvale", "atomic-habits", "physical_hardcover"): (1, 7),
+    ("sunnyvale", "co-intelligence", "libby_ebook"): (1, 11),
+    ("sunnyvale", "chip-war", "physical_book"): (3, 24),
+    ("sunnyvale", "atomic-habits", "physical_book"): (1, 7),
     ("menlo-park", "intermezzo", "libby_ebook"): (5, 70),
-    ("menlo-park", "martyr", "libby_audiobook"): (1, 10),
-    ("menlo-park", "intermezzo", "physical_hardcover"): (2, 18),
-    ("menlo-park", "north-woods", "physical_hardcover"): (1, 8),
-    ("santa-clara", "hail-mary", "libby_audiobook"): (6, 78),
+    ("menlo-park", "martyr", "libby_ebook"): (1, 10),
+    ("menlo-park", "intermezzo", "physical_book"): (2, 18),
+    ("menlo-park", "north-woods", "physical_book"): (1, 8),
+    ("santa-clara", "hail-mary", "libby_ebook"): (6, 78),
     ("santa-clara", "god-of-the-woods", "libby_ebook"): (1, 11),
-    ("santa-clara", "the-women", "physical_hardcover"): (9, 63),
-    ("santa-clara", "lessons", "physical_hardcover"): (1, 6),
+    ("santa-clara", "the-women", "physical_book"): (9, 63),
+    ("santa-clara", "lessons", "physical_book"): (1, 6),
 }
 
 
@@ -199,21 +198,12 @@ def model_counts(book: dict, library_id: str, fmt: str, rng: random.Random) -> t
     heat = book["heat"]
     jitter = rng.uniform(0.94, 1.06)
     if fmt.startswith("libby"):
-        base_copies = 10 if fmt == "libby_ebook" else 6
-        copies = max(2, int(round(base_copies * scale["libby"])))
+        copies = max(2, int(round(10 * scale["libby"])))
         hpc = 1.6 + heat * 0.5 * taste * (scale["demand"] / scale["libby"]) * jitter
-        if fmt == "libby_audiobook":
-            hpc *= 1.14
-            copies = max(2, int(round(copies * 0.62)))
-        cap = 15 if fmt == "libby_audiobook" else 12
-        hpc = min(max(hpc, 1.8), cap)
+        hpc = min(max(hpc, 1.8), 12)
     else:
-        base_copies = 5 if fmt == "physical_hardcover" else 4
-        copies = max(1, int(round(base_copies * scale["physical"])))
+        copies = max(1, int(round(5 * scale["physical"])))
         hpc = 0.55 + heat * 0.16 * taste * (scale["demand"] / max(scale["physical"], 0.35)) * jitter
-        if fmt == "physical_paperback":
-            hpc *= 0.72
-            copies = max(1, int(round(copies * 0.9)))
         hpc = min(max(hpc, 0.7), 6.2)
     holds = max(1, int(round(copies * hpc)))
     return copies, holds
@@ -268,10 +258,7 @@ def build() -> dict:
     lonely_titles = []
     formats_cycle = (
         "libby_ebook",
-        "physical_paperback",
-        "physical_hardcover",
-        "libby_ebook",
-        "libby_audiobook",
+        "physical_book",
     )
     for index, book in enumerate(seed["lonely"]):
         library = LIBRARIES[index // 15]
