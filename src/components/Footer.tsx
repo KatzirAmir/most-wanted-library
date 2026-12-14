@@ -6,16 +6,12 @@ export function Footer() {
         shelf are those day counts divided by seven.
       </p>
       <p>
-        To refresh from live daily snapshots, run <code>python pipeline/fetch_snapshots.py</code>, then{" "}
-        <code>duckdb -c &quot;.read pipeline/build_metrics.sql&quot;</code> from the repository root. The
-        fetch writes <code>data/snapshots/YYYY-MM-DD.json</code>. The SQL reads the last 14 of those files
-        and rewrites <code>public/data/silicon_valley_latest.json</code>. When a public catalog omits the
-        hold queue, the fetcher records copies currently checked out as a lower bound.
+        GitHub Actions republishes this site every morning. The scheduled run fetches the public Libby
+        and BiblioCommons catalogs, then rewrites the shelf. The stamp in the header says when the count
+        is still the bundled sample. When a catalog omits the hold queue, copies currently checked out
+        stand in as a lower bound.
       </p>
-      <p className="quiet">
-        Figures in this edition are a sample shelf, composed for the page — not a live pull from the
-        circulation desk. Set in Fraunces, Plus Jakarta Sans, and IBM Plex Mono.
-      </p>
+      <p className="quiet">Set in Fraunces, Plus Jakarta Sans, and IBM Plex Mono.</p>
     </footer>
   );
 }

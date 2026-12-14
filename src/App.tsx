@@ -38,7 +38,7 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/data/silicon_valley_latest.json")
+    fetch(`${import.meta.env.BASE_URL}data/silicon_valley_latest.json`)
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
         return response.json() as Promise<ShelfFile>;
@@ -104,7 +104,7 @@ export function App() {
     () => (shelf && library ? entriesFor(shelf, activeLibraryId, channel) : []),
     [shelf, library, activeLibraryId, channel],
   );
-  const books = useMemo(() => topShelf(visible, 12), [visible]);
+  const books = useMemo(() => topShelf(visible, 80), [visible]);
   const movers = useMemo(() => moverList(visible, 5), [visible]);
   const moverKeys = useMemo(() => new Set(movers.map((entry) => `${entry.title.id}|${entry.listing.library_id}|${entry.listing.format}`)), [movers]);
   const stats = useMemo(() => roomStats(visible, libraryAll), [visible, libraryAll]);

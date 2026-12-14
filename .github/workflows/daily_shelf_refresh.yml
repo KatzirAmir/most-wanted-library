@@ -1,48 +1,69 @@
-# TEMPLATE — daily shelf refresh
-# This workflow is a template for a once-a-day public-catalog pull.
-# It does not use secrets or personal tokens. The OverDrive and
-# BiblioCommons endpoints in pipeline/fetch_snapshots.py are unauthenticated.
-# Leave the schedule in place only if you want the shelf to refresh itself.
-# The fetch is rate-limited; do not add a tighter cron.
+# Publishes the shelf to GitHub Pages and refreshes the catalog once a day.
+# The scheduled run fetches public Libby and BiblioCommons data, commits the
+# new shelf, then deploys. A push to main only rebuilds what is already committed,
+# so code changes do not hammer the catalogs. No secrets are stored in the repo.
+# A push made with the Actions token does not start a second run, so this job
+# deploys in the same run that commits the fresh data.
 
-name: Daily shelf refresh
+name: Publish the shelf
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
   schedule:
     - cron: "15 13 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: daily-shelf-refresh
+  group: publish-shelf
   cancel-in-progress: false
 
 jobs:
-  refresh:
+  publish:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
+      - name: Turn on GitHub Pages
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/${{ github.repository }}/pages" -f build_type=workflow \
+            || gh api "repos/${{ github.repository }}/pages"
+
       - uses: actions/setup-python@v5
+        if: github.event_name != 'push'
         with:
           python-version: "3.12"
 
       - name: Install DuckDB CLI
+        if: github.event_name != 'push'
         run: |
           curl -fsSL -o /tmp/duckdb.zip https://github.com/duckdb/duckdb/releases/download/v1.2.2/duckdb_cli-linux-amd64.zip
           unzip -o /tmp/duckdb.zip -d /tmp/duckdb-cli
           sudo mv /tmp/duckdb-cli/duckdb /usr/local/bin/duckdb
-          duckdb -c "SELECT version();"
 
       - name: Fetch public catalog snapshots
+        id: fetch
+        if: github.event_name != 'push'
+        continue-on-error: true
         run: python pipeline/fetch_snapshots.py
 
       - name: Build the shelf JSON
+        if: github.event_name != 'push' && steps.fetch.outcome == 'success'
         run: duckdb -c ".read pipeline/build_metrics.sql"
 
       - name: Commit the refreshed shelf
+        if: github.event_name != 'push' && steps.fetch.outcome == 'success'
         run: |
           git config user.name "shelf-refresh"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -53,3 +74,23 @@ jobs:
             git commit -m "Refresh the Silicon Valley shelf"
             git push
           fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the site
+        env:
+          VITE_BASE: /most-wanted-library/
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

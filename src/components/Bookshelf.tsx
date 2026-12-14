@@ -14,10 +14,12 @@ interface BookshelfProps {
 }
 
 export function Bookshelf({ libraryName, books, moverKeys, channelAll, view, onView, onOpen }: BookshelfProps) {
-  const waits = books.map((book) => book.listing.est_wait_weeks);
+  const shown = view === "cover" ? books.slice(0, 18) : books;
+  const waits = shown.map((book) => book.listing.est_wait_weeks);
   const min = waits.length ? Math.min(...waits) : 0;
   const max = waits.length ? Math.max(...waits) : 1;
-  const shelves = [books.slice(0, 6), books.slice(6, 12)];
+  const perShelf = Math.ceil(shown.length / 2);
+  const shelves = [shown.slice(0, perShelf), shown.slice(perShelf)].filter((row) => row.length > 0);
 
   return (
     <section className="section" id="shelf-panel" aria-labelledby="shelf-heading">
@@ -25,7 +27,11 @@ export function Bookshelf({ libraryName, books, moverKeys, channelAll, view, onV
         <div>
           <p className="index-no">01 — On the shelf</p>
           <h2 id="shelf-heading">The longest lines</h2>
-          <p className="dek">Twelve titles asking the most patience at {libraryName} right now.</p>
+          <p className="dek">
+            {view === "spine"
+              ? `${shown.length} spines along the longest lines at ${libraryName}.`
+              : `The longest lines at ${libraryName}, set across the full shelf.`}
+          </p>
         </div>
         <div className="view-toggle" role="group" aria-label="Shelf view">
           <button type="button" aria-pressed={view === "cover"} onClick={() => onView("cover")}>
@@ -43,7 +49,10 @@ export function Bookshelf({ libraryName, books, moverKeys, channelAll, view, onV
         <div className={`bookcase ${view}`}>
           {shelves.map((row, shelfIndex) => (
             <div className="shelf" key={shelfIndex}>
-              <div className="shelf-books">
+              <div
+                className="shelf-books"
+                style={view === "cover" ? { gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` } : undefined}
+              >
                 {row.map((entry) => {
                   const weeks = entry.listing.est_wait_weeks;
                   const tone = waitTone(weeks);
@@ -52,9 +61,9 @@ export function Bookshelf({ libraryName, books, moverKeys, channelAll, view, onV
                   const spineStyle =
                     view === "spine"
                       ? {
-                          width: `${28 + scale * 26}px`,
-                          height: `${150 + scale * 56}px`,
                           background: clothColor(entry.title.title),
+                          ["--spine-h" as string]: `${132 + scale * 78}px`,
+                          ["--spine-w" as string]: `${22 + scale * 14}px`,
                         }
                       : undefined;
                   return (
