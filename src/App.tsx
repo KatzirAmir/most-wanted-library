@@ -35,7 +35,12 @@ export function App() {
         return response.json() as Promise<ShelfFile>;
       })
       .then((data) => {
-        if (!cancelled) setShelf(data);
+        if (cancelled) return;
+        const firstLib = data.libraries.find((item) => item.id === "palo-alto")?.id ?? data.libraries[0]?.id ?? "";
+        if (firstLib && entriesFor(data, firstLib, "physical").length === 0 && entriesFor(data, firstLib, "libby").length > 0) {
+          setChannel("libby");
+        }
+        setShelf(data);
       })
       .catch(() => {
         if (!cancelled) setError("The shelf list didn't come off the cart.");
