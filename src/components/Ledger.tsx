@@ -148,7 +148,7 @@ export function Ledger({
           <div className="ledger">
             <div className="ledger-head" aria-hidden="true">
               <span>Rank</span>
-              <span className="visually-hidden">Cover</span>
+              <span />
               <span>Title</span>
               <span>Copies / holds</span>
               <span>Est. wait</span>
