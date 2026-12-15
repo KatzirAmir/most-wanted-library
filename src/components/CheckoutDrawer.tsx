@@ -123,7 +123,7 @@ export function CheckoutDrawer({ shelf, title, listing, onClose }: CheckoutDrawe
                 <dt>7-day change</dt>
                 <dd>
                   {listing.holds_delta_7d > 0 ? "+" : ""}
-                  {listing.holds_delta_7d} holds
+                  {listing.holds_delta_7d} {Math.abs(listing.holds_delta_7d) === 1 ? "hold" : "holds"}
                 </dd>
               </div>
             </dl>

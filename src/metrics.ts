@@ -129,25 +129,6 @@ export function filterLedger(
   });
 }
 
-export function lonelyDesk(shelf: ShelfFile, libraryId: string, channel: Channel): ShelfEntry[] {
-  const rows: ShelfEntry[] = [];
-  for (const title of shelf.titles) {
-    const obscure = title.listings.every((listing) => listing.copies_owned === 1 && listing.active_holds === 1);
-    if (!obscure) continue;
-    for (const listing of title.listings) {
-      if (
-        listing.library_id === libraryId &&
-        inChannel(listing.format, channel) &&
-        listing.copies_owned === 1 &&
-        listing.active_holds === 1
-      ) {
-        rows.push({ title, listing });
-      }
-    }
-  }
-  return rows;
-}
-
 export function bestInChannel(
   title: TitleRecord,
   libraryId: string,

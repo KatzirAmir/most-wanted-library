@@ -181,7 +181,9 @@ export function Ledger({
                   </span>
                   <span className="copies">
                     {entry.listing.copies_owned} {entry.listing.copies_owned === 1 ? "copy" : "copies"}
-                    <small>{entry.listing.active_holds} holds</small>
+                    <small>
+                      {entry.listing.active_holds} {entry.listing.active_holds === 1 ? "hold" : "holds"}
+                    </small>
                   </span>
                   <span className="wait-cell">
                     <span className="waitbar" aria-hidden="true">

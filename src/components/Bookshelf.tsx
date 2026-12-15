@@ -61,15 +61,15 @@ export function Bookshelf({ libraryName, books, moverKeys, view, onView, onOpen 
                     view === "spine"
                       ? {
                           background: clothColor(entry.title.title),
-                          ["--spine-h" as string]: `${132 + scale * 78}px`,
-                          ["--spine-w" as string]: `${22 + scale * 14}px`,
+                          ["--spine-h" as string]: `${164 + scale * 66}px`,
+                          ["--spine-w" as string]: `${34 + scale * 12}px`,
                         }
                       : undefined;
                   return (
                     <button
                       key={entryKey(entry)}
                       type="button"
-                      className={`book ${view}`}
+                      className={`book ${view}${rising ? " has-rising" : ""}`}
                       style={spineStyle}
                       onClick={() => onOpen(entry)}
                       aria-label={`${entry.title.title} by ${entry.title.author}, ${channelMark(entry.listing.format)}, estimated wait ${weeksText(weeks)} weeks`}
@@ -96,8 +96,8 @@ export function Bookshelf({ libraryName, books, moverKeys, view, onView, onOpen 
                         </span>
                       ) : null}
                       <span className="tip">
-                        {entry.listing.active_holds} holds · {entry.listing.copies_owned}{" "}
-                        {entry.listing.copies_owned === 1 ? "copy" : "copies"}
+                        {entry.listing.active_holds} {entry.listing.active_holds === 1 ? "hold" : "holds"} ·{" "}
+                        {entry.listing.copies_owned} {entry.listing.copies_owned === 1 ? "copy" : "copies"}
                       </span>
                     </button>
                   );

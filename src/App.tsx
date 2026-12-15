@@ -5,7 +5,6 @@ import {
   entriesFor,
   filterLedger,
   inChannel,
-  lonelyDesk,
   moverList,
   roomStats,
   topShelf,
@@ -15,7 +14,6 @@ import { Bookshelf } from "./components/Bookshelf";
 import { Movers } from "./components/Movers";
 import { Stats } from "./components/Stats";
 import { Ledger } from "./components/Ledger";
-import { LonelyDesk } from "./components/LonelyDesk";
 import { CheckoutDrawer } from "./components/CheckoutDrawer";
 
 export function App() {
@@ -29,8 +27,6 @@ export function App() {
   const [pills, setPills] = useState<Set<PillId>>(new Set());
   const [mood, setMood] = useState("");
   const [sort, setSort] = useState<SortKey>("wait");
-  const [lonelyN, setLonelyN] = useState(0);
-  const [flipKey, setFlipKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -49,10 +45,6 @@ export function App() {
       cancelled = true;
     };
   }, []);
-
-  useEffect(() => {
-    setLonelyN(0);
-  }, [libraryId, channel]);
 
   useEffect(() => {
     if (!shelf || !selected) return;
@@ -114,10 +106,6 @@ export function App() {
   const ledger = useMemo(
     () => filterLedger(visible, query, pills, sort, mood),
     [visible, query, pills, sort, mood],
-  );
-  const lonely = useMemo(
-    () => (shelf ? lonelyDesk(shelf, activeLibraryId, channel) : []),
-    [shelf, activeLibraryId, channel],
   );
 
   const selectedTitle = shelf?.titles.find((item) => item.id === selected?.titleId) ?? null;
@@ -185,17 +173,6 @@ export function App() {
               onMood={setMood}
               onSort={setSort}
               onClear={clearFilters}
-              onOpen={openEntry}
-            />
-            <LonelyDesk
-              city={library.short_name}
-              cards={lonely}
-              index={lonelyN}
-              flipKey={flipKey}
-              onPull={() => {
-                setLonelyN((n) => n + 1);
-                setFlipKey((n) => n + 1);
-              }}
               onOpen={openEntry}
             />
           </>

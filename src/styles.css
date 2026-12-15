@@ -69,7 +69,6 @@ img { display: block; max-width: 100%; }
   font-style: italic;
   color: var(--muted);
 }
-.empty.tight { margin: 0.4rem 0 0; }
 
 .masthead-top {
   display: flex;
@@ -290,7 +289,7 @@ h2 {
   gap: 0.45rem;
 }
 .bookcase.spine .shelf-books {
-  gap: 0.28rem;
+  gap: 0.3rem;
 }
 .walnut {
   height: 16px;
@@ -331,7 +330,7 @@ h2 {
 }
 .cover-face img, .cover-face .cloth { width: 100%; height: 100%; object-fit: cover; }
 .book-caption { display: block; margin-top: 0.35rem; }
-.caption-title, .who-title, .slip-title, .card-title, .stat-title {
+.caption-title, .who-title, .slip-title, .stat-title {
   display: block;
   font-family: var(--serif);
   line-height: 1.2;
@@ -397,12 +396,14 @@ h2 {
   pointer-events: none;
   z-index: 4;
 }
+.book:first-child .tip { left: 0; transform: none; }
+.book:last-child .tip { left: auto; right: 0; transform: none; }
 .book:hover .tip, .book:focus-visible .tip { opacity: 1; }
 
 .book.spine {
   display: flex;
   align-items: stretch;
-  height: var(--spine-h, 168px);
+  height: var(--spine-h, 190px);
   border-radius: 2px 4px 3px 2px;
   color: var(--paper);
   box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.18), 2px 6px 10px rgba(92, 64, 51, 0.16);
@@ -411,19 +412,34 @@ h2 {
   position: relative;
   display: flex;
   flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
   align-items: center;
   justify-content: center;
-  padding: 1.4rem 0 0.7rem;
+  padding: 1.55rem 0.2rem 0.65rem;
+}
+.book.spine.has-rising .spine-face {
+  padding-bottom: 2.3rem;
 }
 .spine-title {
   writing-mode: vertical-rl;
   font-family: var(--serif);
   font-size: 0.72rem;
+  line-height: 1.1;
   letter-spacing: 0.02em;
-  max-height: 78%;
+  max-height: 100%;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
-.spine-rising { right: auto; left: 50%; bottom: 28px; transform: translateX(-50%) rotate(-8deg); }
+.spine-rising {
+  right: auto;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%) rotate(-8deg);
+}
 .book.spine .bookmark { left: 4px; top: -16px; }
 
 .cloth {
@@ -687,60 +703,6 @@ h2 {
 .pager-btn:disabled {
   opacity: 0.4;
   cursor: default;
-}
-
-.lonely .catalog-box { margin-top: 0.4rem; max-width: 34rem; }
-.wood {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  background:
-    linear-gradient(180deg, rgba(255, 236, 210, 0.18), transparent 30%),
-    linear-gradient(180deg, #7a5640, #5c4033 40%, #3d291f);
-  padding: 1rem 0.9rem 1rem 1rem;
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 1px rgba(255, 236, 210, 0.18), 0 14px 22px rgba(92, 64, 51, 0.22);
-  perspective: 800px;
-}
-.index-card {
-  flex: 1;
-  text-align: left;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 1.35rem, rgba(169, 68, 48, 0.18) 1.35rem 1.4rem),
-    var(--paper);
-  border: 0;
-  min-height: 11rem;
-  padding: 0.85rem 0.95rem 1rem;
-  box-shadow: 0 8px 14px rgba(36, 30, 26, 0.18);
-  animation: card-flip 0.55s ease;
-}
-.card-head { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.card-title { margin-top: 0.35rem; font-size: 1.55rem; }
-.card-rule { display: block; height: 1px; background: var(--line); margin: 0.55rem 0; }
-.card-facts, .card-format, .card-mark { display: block; }
-.card-facts { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.card-format { margin-top: 0.2rem; }
-.card-mark { color: var(--muted); font-size: 0.85rem; }
-.handle {
-  width: 16px;
-  height: 72px;
-  border-radius: 9px;
-  background: linear-gradient(90deg, #8c6a2f, #e1c27a 45%, #8c6a2f);
-  box-shadow: inset 0 0 0 1px rgba(36, 30, 26, 0.28), 2px 2px 4px rgba(36, 30, 26, 0.25);
-}
-.lonely-caption { font-family: var(--serif); font-style: italic; color: var(--muted); }
-.pull {
-  border: 1px solid var(--brass);
-  background: transparent;
-  color: var(--walnut);
-  padding: 0.45rem 0.8rem;
-  letter-spacing: 0.04em;
-}
-.pull:disabled { opacity: 0.45; cursor: default; }
-
-@keyframes card-flip {
-  from { transform: rotateX(-68deg); opacity: 0.35; }
-  to { transform: rotateX(0); opacity: 1; }
 }
 
 .drawer-root { position: fixed; inset: 0; z-index: 20; }
