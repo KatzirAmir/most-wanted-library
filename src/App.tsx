@@ -129,12 +129,6 @@ export function App() {
 
   return (
     <>
-      <svg className="grain" aria-hidden="true">
-        <filter id="paper-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#paper-grain)" />
-      </svg>
       <main className="page">
         {!shelf && !error ? <p className="loading">The cart is on its way from the workroom.</p> : null}
         {error ? <p className="empty">{error}</p> : null}

@@ -27,6 +27,8 @@ export function Cover({ isbn, title, author, className }: CoverProps) {
       className={className}
       src={src}
       alt=""
+      loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
       onLoad={(event) => {
         const image = event.currentTarget;
