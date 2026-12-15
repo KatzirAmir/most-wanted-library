@@ -1,17 +1,12 @@
-# Publishes the shelf to GitHub Pages and refreshes the catalog once a day.
-# The scheduled run fetches public Libby and BiblioCommons data, commits the
-# new shelf, then deploys. A push to main only rebuilds what is already committed,
-# so code changes do not hammer the catalogs. No secrets are stored in the repo.
-# A push made with the Actions token does not start a second run, so this job
-# deploys in the same run that commits the fresh data.
+# Publishes the shelf to GitHub Pages.
+# A push to main builds and deploys the committed shelf JSON cleanly without
+# overwriting curated data from external catalog scrapes.
 
 name: Publish the shelf
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "15 13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -41,12 +36,12 @@ jobs:
             || gh api "repos/${{ github.repository }}/pages"
 
       - uses: actions/setup-python@v5
-        if: github.event_name != 'push'
+        if: github.event_name == 'workflow_dispatch'
         with:
           python-version: "3.12"
 
       - name: Install DuckDB CLI
-        if: github.event_name != 'push'
+        if: github.event_name == 'workflow_dispatch'
         run: |
           curl -fsSL -o /tmp/duckdb.zip https://github.com/duckdb/duckdb/releases/download/v1.2.2/duckdb_cli-linux-amd64.zip
           unzip -o /tmp/duckdb.zip -d /tmp/duckdb-cli
@@ -54,13 +49,13 @@ jobs:
 
       - name: Fetch public catalog snapshots
         id: fetch
-        if: github.event_name != 'push'
+        if: github.event_name == 'workflow_dispatch'
         continue-on-error: true
         run: python pipeline/fetch_snapshots.py
 
       - name: Build the shelf JSON
         id: metrics
-        if: github.event_name != 'push' && steps.fetch.outcome == 'success'
+        if: github.event_name == 'workflow_dispatch' && steps.fetch.outcome == 'success'
         run: |
           cp public/data/silicon_valley_latest.json /tmp/shelf-previous.json
           duckdb -c ".read pipeline/build_metrics.sql"
@@ -68,14 +63,16 @@ jobs:
           import json, shutil, sys
           new = json.load(open("public/data/silicon_valley_latest.json"))
           titles = new.get("titles") or []
-          print("titles", len(titles), "shelved", new.get("last_shelved"))
-          if len(titles) < 40:
+          physical = sum(1 for t in titles for l in t.get("listings", []) if l.get("format") == "physical_book")
+          libby = sum(1 for t in titles for l in t.get("listings", []) if l.get("format") == "libby_ebook")
+          print("titles", len(titles), "physical", physical, "libby", libby, "shelved", new.get("last_shelved"))
+          if len(titles) < 40 or physical < 20 or libby < 20:
               shutil.copy("/tmp/shelf-previous.json", "public/data/silicon_valley_latest.json")
               sys.exit(2)
           PY
 
       - name: Commit the refreshed shelf
-        if: github.event_name != 'push' && steps.fetch.outcome == 'success' && steps.metrics.outcome == 'success'
+        if: github.event_name == 'workflow_dispatch' && steps.fetch.outcome == 'success' && steps.metrics.outcome == 'success'
         run: |
           git config user.name "shelf-refresh"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
