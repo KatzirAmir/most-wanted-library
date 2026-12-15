@@ -330,7 +330,7 @@ h2 {
 }
 .cover-face img, .cover-face .cloth { width: 100%; height: 100%; object-fit: cover; }
 .book-caption { display: block; margin-top: 0.35rem; }
-.caption-title, .who-title, .slip-title, .stat-title {
+.caption-title, .who-title, .slip-title, .card-title, .stat-title {
   display: block;
   font-family: var(--serif);
   line-height: 1.2;
@@ -546,25 +546,12 @@ h2 {
   padding: 0.85rem 1rem;
   border-radius: 6px;
 }
-.search { display: block; }
-.search input {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 0.5rem 0.1rem;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.12rem;
-}
-.search input::placeholder { color: #8d7d6e; }
 .ledger-toolbar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 0.7rem;
-  margin-top: 0.75rem;
 }
 .pill-row, .sort-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .ledger-aside-controls {

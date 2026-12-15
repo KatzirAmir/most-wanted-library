@@ -1,5 +1,4 @@
 import type { Channel, FormatId, Listing, ShelfEntry, ShelfFile, TitleRecord } from "./types";
-import { fold } from "./format";
 
 export type SortKey = "wait" | "jump" | "holds" | "ratio";
 export type PillId = "surging" | "fiction" | "nonfiction" | "quick" | "long" | "shorter";
@@ -100,16 +99,13 @@ export function roomStats(filtered: ShelfEntry[], libraryAll: ShelfEntry[]): Roo
 
 export function filterLedger(
   entries: ShelfEntry[],
-  query: string,
   pills: Set<PillId>,
   sort: SortKey,
   mood = "",
 ): ShelfEntry[] {
-  const needle = fold(query.trim());
   const genreOn = [...pills].filter((pill) => GENRE_PILLS.has(pill));
   const waitOn = [...pills].filter((pill) => WAIT_PILLS.has(pill));
   const rows = entries.filter((entry) => {
-    if (needle && !fold(`${entry.title.title} ${entry.title.author}`).includes(needle)) return false;
     if (pills.has("surging") && entry.listing.holds_delta_7d < 8) return false;
     if (pills.has("shorter") && (entry.listing.wait_gap_weeks ?? 0) < 3) return false;
     if (genreOn.length && !genreOn.includes(entry.title.genre.toLowerCase() as PillId)) return false;

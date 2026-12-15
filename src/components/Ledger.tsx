@@ -28,10 +28,8 @@ interface LedgerProps {
   totalCount: number;
   moods: string[];
   mood: string;
-  query: string;
   pills: Set<PillId>;
   sort: SortKey;
-  onQuery: (value: string) => void;
   onToggle: (pill: PillId) => void;
   onMood: (mood: string) => void;
   onSort: (sort: SortKey) => void;
@@ -44,10 +42,8 @@ export function Ledger({
   totalCount,
   moods,
   mood,
-  query,
   pills,
   sort,
-  onQuery,
   onToggle,
   onMood,
   onSort,
@@ -66,7 +62,7 @@ export function Ledger({
   const start = showAll ? 0 : safePage * PAGE_SIZE;
   const displayed = showAll ? rows : rows.slice(start, start + PAGE_SIZE);
   const maxWait = Math.max(...rows.map((row) => row.listing.est_wait_weeks), 1);
-  const hasFilters = Boolean(query.trim() || pills.size > 0 || mood);
+  const hasFilters = Boolean(pills.size > 0 || mood);
 
   return (
     <section className="section" aria-labelledby="ledger-heading">
@@ -79,15 +75,6 @@ export function Ledger({
       </div>
 
       <div className="ledger-controls">
-        <label className="search">
-          <span className="visually-hidden">Search title or author</span>
-          <input
-            type="search"
-            value={query}
-            placeholder="Search title or author across Silicon Valley..."
-            onChange={(event) => onQuery(event.target.value)}
-          />
-        </label>
         <div className="ledger-toolbar">
           <div className="pill-row" role="group" aria-label="Ledger filters">
             {PILLS.map((pill) => (

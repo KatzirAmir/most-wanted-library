@@ -23,7 +23,6 @@ export function App() {
   const [channel, setChannel] = useState<Channel>("physical");
   const [view, setView] = useState<"cover" | "spine">("cover");
   const [selected, setSelected] = useState<Selection | null>(null);
-  const [query, setQuery] = useState("");
   const [pills, setPills] = useState<Set<PillId>>(new Set());
   const [mood, setMood] = useState("");
   const [sort, setSort] = useState<SortKey>("wait");
@@ -104,8 +103,8 @@ export function App() {
     [visible],
   );
   const ledger = useMemo(
-    () => filterLedger(visible, query, pills, sort, mood),
-    [visible, query, pills, sort, mood],
+    () => filterLedger(visible, pills, sort, mood),
+    [visible, pills, sort, mood],
   );
 
   const selectedTitle = shelf?.titles.find((item) => item.id === selected?.titleId) ?? null;
@@ -124,7 +123,6 @@ export function App() {
   }
 
   function clearFilters() {
-    setQuery("");
     setPills(new Set());
     setMood("");
   }
@@ -165,10 +163,8 @@ export function App() {
               totalCount={visible.length}
               moods={moods}
               mood={mood}
-              query={query}
               pills={pills}
               sort={sort}
-              onQuery={setQuery}
               onToggle={togglePill}
               onMood={setMood}
               onSort={setSort}
