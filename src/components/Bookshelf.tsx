@@ -7,13 +7,12 @@ interface BookshelfProps {
   libraryName: string;
   books: ShelfEntry[];
   moverKeys: Set<string>;
-  channelAll: boolean;
   view: "cover" | "spine";
   onView: (view: "cover" | "spine") => void;
   onOpen: (entry: ShelfEntry) => void;
 }
 
-export function Bookshelf({ libraryName, books, moverKeys, channelAll, view, onView, onOpen }: BookshelfProps) {
+export function Bookshelf({ libraryName, books, moverKeys, view, onView, onOpen }: BookshelfProps) {
   const shown = view === "cover" ? books.slice(0, 18) : books;
   const waits = shown.map((book) => book.listing.est_wait_weeks);
   const min = waits.length ? Math.min(...waits) : 0;
@@ -44,7 +43,7 @@ export function Bookshelf({ libraryName, books, moverKeys, channelAll, view, onV
       </div>
       <p className="shelf-hint">Slide the shelf.</p>
       {books.length === 0 ? (
-        <p className="empty">The cart for this filter is bare. Try another format, or the next branch.</p>
+        <p className="empty">The cart for this filter is bare. Try the other format, or the next branch.</p>
       ) : (
         <div className={`bookcase ${view}`}>
           {shelves.map((row, shelfIndex) => (
@@ -82,13 +81,11 @@ export function Bookshelf({ libraryName, books, moverKeys, channelAll, view, onV
                       {view === "cover" ? (
                         <span className="cover-face">
                           <Cover isbn={entry.title.isbn} title={entry.title.title} author={entry.title.author} />
-                          {channelAll ? <span className="corner">{channelMark(entry.listing.format)}</span> : null}
                           {rising ? <span className="rising">Rising</span> : null}
                         </span>
                       ) : (
                         <span className="spine-face">
                           <span className="spine-title">{entry.title.title}</span>
-                          {channelAll ? <span className="spine-mark">{channelMark(entry.listing.format)}</span> : null}
                           {rising ? <span className="rising spine-rising">Rising</span> : null}
                         </span>
                       )}

@@ -16,7 +16,7 @@ export function LonelyDesk({ city, cards, index, flipKey, onPull, onOpen }: Lone
     <section className="section lonely" aria-labelledby="lonely-heading">
       <div className="section-head">
         <div>
-          <p className="index-no">06 — The quiet drawer</p>
+          <p className="index-no">05 — The quiet drawer</p>
           <h2 id="lonely-heading">The lonely hold desk</h2>
           <p className="dek">One copy. One hold. Nobody else has noticed.</p>
         </div>
@@ -38,7 +38,7 @@ export function LonelyDesk({ city, cards, index, flipKey, onPull, onOpen }: Lone
               <span className="card-mark">{card.title.mood}</span>
             </button>
           ) : (
-            <p className="empty tight">The quiet drawer is empty for this filter. Try All, or the next branch.</p>
+            <p className="empty tight">The quiet drawer is empty for this format. Try the other format, or the next branch.</p>
           )}
           <span className="handle" aria-hidden="true" />
         </div>

@@ -9,8 +9,8 @@ interface StatsProps {
 export function Stats({ stats, libraryName }: StatsProps) {
   const gapSentence = stats.gap
     ? stats.gap.libbyLonger
-      ? `eBook waits average ${stats.gap.ratio.toFixed(1)}× longer than the books on the shelf here.`
-      : `Books on the shelf wait average ${(1 / stats.gap.ratio).toFixed(1)}× longer than the eBooks here.`
+      ? `eBook waits average ${stats.gap.ratio.toFixed(1)}× longer than Physical Books here.`
+      : `Physical Book waits average ${(1 / stats.gap.ratio).toFixed(1)}× longer than eBooks here.`
     : "Not enough of both formats on this card to compare.";
   const gapFigure = stats.gap
     ? `${(stats.gap.libbyLonger ? stats.gap.ratio : 1 / stats.gap.ratio).toFixed(1)}×`
@@ -45,7 +45,12 @@ export function Stats({ stats, libraryName }: StatsProps) {
               <p className="stat-figure">+{stats.fastest.listing.holds_delta_7d}</p>
               <p className="stat-title">{stats.fastest.title.title}</p>
               <p className="stat-meta">
-                ▲ +{weeksText(Math.abs(stats.fastest.listing.wait_delta_weeks_7d))} wks on the wait
+                {stats.fastest.listing.wait_delta_weeks_7d > 0
+                  ? `▲ +${weeksText(stats.fastest.listing.wait_delta_weeks_7d)}`
+                  : stats.fastest.listing.wait_delta_weeks_7d < 0
+                    ? `▼ -${weeksText(Math.abs(stats.fastest.listing.wait_delta_weeks_7d))}`
+                    : "— 0"}{" "}
+                wks on the wait
               </p>
             </>
           ) : (
@@ -53,12 +58,12 @@ export function Stats({ stats, libraryName }: StatsProps) {
           )}
         </article>
         <article className="stat">
-          <h3>eBook vs book</h3>
+          <h3>eBook vs Physical Book</h3>
           <p className="stat-figure">{gapFigure}</p>
           <p className="stat-meta">{gapSentence}</p>
         </article>
         <article className="stat">
-          <h3>Most fought-over single copy</h3>
+          <h3>{stats.foughtSingle ? "Most fought-over single copy" : "Most fought-over copy"}</h3>
           {stats.fought ? (
             <>
               <p className="stat-figure">{stats.fought.listing.holds_per_copy.toFixed(1)}</p>

@@ -8,7 +8,6 @@ import {
   lonelyDesk,
   moverList,
   roomStats,
-  tasteWars,
   topShelf,
 } from "./metrics";
 import { Masthead } from "./components/Masthead";
@@ -16,23 +15,20 @@ import { Bookshelf } from "./components/Bookshelf";
 import { Movers } from "./components/Movers";
 import { Stats } from "./components/Stats";
 import { Ledger } from "./components/Ledger";
-import { TasteWars } from "./components/TasteWars";
 import { LonelyDesk } from "./components/LonelyDesk";
 import { CheckoutDrawer } from "./components/CheckoutDrawer";
-import { Footer } from "./components/Footer";
 
 export function App() {
   const [shelf, setShelf] = useState<ShelfFile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [libraryId, setLibraryId] = useState("palo-alto");
-  const [channel, setChannel] = useState<Channel>("all");
+  const [channel, setChannel] = useState<Channel>("physical");
   const [view, setView] = useState<"cover" | "spine">("cover");
   const [selected, setSelected] = useState<Selection | null>(null);
   const [query, setQuery] = useState("");
   const [pills, setPills] = useState<Set<PillId>>(new Set());
+  const [mood, setMood] = useState("");
   const [sort, setSort] = useState<SortKey>("wait");
-  const [tasteA, setTasteA] = useState("palo-alto");
-  const [tasteB, setTasteB] = useState("san-jose");
   const [lonelyN, setLonelyN] = useState(0);
   const [flipKey, setFlipKey] = useState(0);
 
@@ -97,7 +93,7 @@ export function App() {
   const activeLibraryId = library?.id ?? libraryId;
 
   const libraryAll = useMemo(
-    () => (shelf && library ? entriesFor(shelf, activeLibraryId, "all") : []),
+    () => (shelf && library ? entriesFor(shelf, activeLibraryId) : []),
     [shelf, library, activeLibraryId],
   );
   const visible = useMemo(
@@ -106,12 +102,18 @@ export function App() {
   );
   const books = useMemo(() => topShelf(visible, 80), [visible]);
   const movers = useMemo(() => moverList(visible, 5), [visible]);
-  const moverKeys = useMemo(() => new Set(movers.map((entry) => `${entry.title.id}|${entry.listing.library_id}|${entry.listing.format}`)), [movers]);
+  const moverKeys = useMemo(
+    () => new Set(movers.map((entry) => `${entry.title.id}|${entry.listing.library_id}|${entry.listing.format}`)),
+    [movers],
+  );
   const stats = useMemo(() => roomStats(visible, libraryAll), [visible, libraryAll]);
-  const ledger = useMemo(() => filterLedger(visible, query, pills, sort), [visible, query, pills, sort]);
-  const taste = useMemo(
-    () => (shelf ? tasteWars(shelf, tasteA, tasteB, channel) : null),
-    [shelf, tasteA, tasteB, channel],
+  const moods = useMemo(
+    () => [...new Set(visible.map((entry) => entry.title.mood))].sort((a, b) => a.localeCompare(b)),
+    [visible],
+  );
+  const ledger = useMemo(
+    () => filterLedger(visible, query, pills, sort, mood),
+    [visible, query, pills, sort, mood],
   );
   const lonely = useMemo(
     () => (shelf ? lonelyDesk(shelf, activeLibraryId, channel) : []),
@@ -131,6 +133,12 @@ export function App() {
       else next.add(pill);
       return next;
     });
+  }
+
+  function clearFilters() {
+    setQuery("");
+    setPills(new Set());
+    setMood("");
   }
 
   return (
@@ -158,7 +166,6 @@ export function App() {
               libraryName={library.name}
               books={books}
               moverKeys={moverKeys}
-              channelAll={channel === "all"}
               view={view}
               onView={setView}
               onOpen={openEntry}
@@ -167,42 +174,30 @@ export function App() {
             <Stats stats={stats} libraryName={library.short_name} />
             <Ledger
               rows={ledger}
+              totalCount={visible.length}
+              moods={moods}
+              mood={mood}
               query={query}
               pills={pills}
               sort={sort}
               onQuery={setQuery}
               onToggle={togglePill}
+              onMood={setMood}
               onSort={setSort}
+              onClear={clearFilters}
               onOpen={openEntry}
             />
-            <div className="split">
-              {taste ? (
-                <TasteWars
-                  libraries={shelf.libraries}
-                  libraryA={tasteA}
-                  libraryB={tasteB}
-                  aSide={taste.aSide}
-                  bSide={taste.bSide}
-                  moodA={taste.moodA}
-                  moodB={taste.moodB}
-                  onA={setTasteA}
-                  onB={setTasteB}
-                  onOpen={openEntry}
-                />
-              ) : null}
-              <LonelyDesk
-                city={library.short_name}
-                cards={lonely}
-                index={lonelyN}
-                flipKey={flipKey}
-                onPull={() => {
-                  setLonelyN((n) => n + 1);
-                  setFlipKey((n) => n + 1);
-                }}
-                onOpen={openEntry}
-              />
-            </div>
-            <Footer />
+            <LonelyDesk
+              city={library.short_name}
+              cards={lonely}
+              index={lonelyN}
+              flipKey={flipKey}
+              onPull={() => {
+                setLonelyN((n) => n + 1);
+                setFlipKey((n) => n + 1);
+              }}
+              onOpen={openEntry}
+            />
           </>
         ) : null}
       </main>

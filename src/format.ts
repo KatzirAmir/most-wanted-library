@@ -6,15 +6,15 @@ export function weeksText(weeks: number): string {
 }
 
 export function formatLabel(format: FormatId): string {
-  return format === "libby_ebook" ? "eBook" : "Book";
+  return format === "libby_ebook" ? "eBook" : "Physical Book";
 }
 
-export function channelMark(format: FormatId): "eBook" | "Book" {
-  return format === "libby_ebook" ? "eBook" : "Book";
+export function channelMark(format: FormatId): "eBook" | "Physical Book" {
+  return format === "libby_ebook" ? "eBook" : "Physical Book";
 }
 
 export function shelfKind(format: FormatId): string {
-  return format === "libby_ebook" ? "eBook" : "Book";
+  return format === "libby_ebook" ? "eBook" : "Physical Book";
 }
 
 export function waitTone(weeks: number): "long" | "short" | "mid" {

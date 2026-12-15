@@ -67,13 +67,13 @@ export function CheckoutDrawer({ shelf, title, listing, onClose }: CheckoutDrawe
   const onLibby = listing.format.startsWith("libby");
   let shortcut = "This edition is the only one on the local card.";
   if (onLibby && printCopy) {
-    shortcut = `${weeksText(listing.est_wait_weeks)} wks as an eBook — or the book on the shelf in ${weeksText(printCopy.est_wait_weeks)} wks.`;
+    shortcut = `${weeksText(listing.est_wait_weeks)} wks as an eBook — or ${weeksText(printCopy.est_wait_weeks)} wks as a Physical Book on the shelf.`;
   } else if (!onLibby && libby) {
-    shortcut = `${weeksText(libby.est_wait_weeks)} wks as an eBook — or the book on the shelf in ${weeksText(listing.est_wait_weeks)} wks.`;
+    shortcut = `${weeksText(libby.est_wait_weeks)} wks as an eBook — or ${weeksText(listing.est_wait_weeks)} wks as a Physical Book on the shelf.`;
   } else if (onLibby) {
-    shortcut = `${weeksText(listing.est_wait_weeks)} wks as an eBook. No book is on this shelf.`;
+    shortcut = `${weeksText(listing.est_wait_weeks)} wks as an eBook. No Physical Book is on this shelf.`;
   } else {
-    shortcut = `The book is ${weeksText(listing.est_wait_weeks)} wks out. There is no eBook in this queue.`;
+    shortcut = `${weeksText(listing.est_wait_weeks)} wks as a Physical Book. No eBook is in this queue.`;
   }
 
   return (
@@ -142,27 +142,27 @@ export function CheckoutDrawer({ shelf, title, listing, onClose }: CheckoutDrawe
                     <li key={city.id}>
                       <span className="city-name">{city.short_name}</span>
                       {row ? (
-                        <span className="city-track">
-                          <span
-                            className={`city-fill ${isShort ? "short" : ""} ${city.id === listing.library_id ? "here" : ""}`}
-                            style={{ width: `${Math.max(8, (weeks / maxWait) * 100)}%` }}
-                          />
-                        </span>
+                        <>
+                          <span className="city-track">
+                            <span
+                              className={`city-fill ${isShort ? "short" : ""} ${city.id === listing.library_id ? "here" : ""}`}
+                              style={{ width: `${Math.max(8, (weeks / maxWait) * 100)}%` }}
+                            />
+                          </span>
+                          <span className="city-weeks">{weeksText(weeks)} wks</span>
+                        </>
                       ) : (
                         <span className="city-missing">Not on this shelf</span>
                       )}
-                      <span className="city-weeks">{row ? `${weeksText(weeks)} wks` : ""}</span>
                       {isShort ? <span className="shortest">Shortest line</span> : null}
                     </li>
                   );
                 })}
               </ul>
             </div>
-            <div className="due-lines" aria-hidden="true">
+            <div className="due-lines">
               <span>Date due</span>
               <strong>{estReturn(shelf.last_shelved, listing.est_wait_weeks)}</strong>
-              <span>Date due</span>
-              <span>Date due</span>
             </div>
             <p className="esc-hint">Esc closes the slip. The date due is estimated from this count.</p>
           </article>

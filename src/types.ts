@@ -1,6 +1,6 @@
 export type FormatId = "libby_ebook" | "physical_book";
 
-export type Channel = "all" | "libby" | "physical";
+export type Channel = "physical" | "libby";
 
 export type Genre = "Fiction" | "Nonfiction";
 

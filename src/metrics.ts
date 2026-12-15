@@ -2,26 +2,24 @@ import type { Channel, FormatId, Listing, ShelfEntry, ShelfFile, TitleRecord } f
 import { fold } from "./format";
 
 export type SortKey = "wait" | "jump" | "holds" | "ratio";
-export type PillId = "surging" | "fiction" | "nonfiction" | "ebook" | "book" | "shorter";
+export type PillId = "surging" | "fiction" | "nonfiction" | "quick" | "long" | "shorter";
 
 const GENRE_PILLS = new Set<PillId>(["fiction", "nonfiction"]);
-const FORMAT_PILLS = new Set<PillId>(["ebook", "book"]);
+const WAIT_PILLS = new Set<PillId>(["quick", "long"]);
 
 export function inChannel(format: FormatId, channel: Channel): boolean {
-  if (channel === "all") return true;
-  if (channel === "libby") return format.startsWith("libby");
-  return format.startsWith("physical");
+  return channel === "libby" ? format.startsWith("libby") : format.startsWith("physical");
 }
 
 export function entryKey(entry: ShelfEntry): string {
   return `${entry.title.id}|${entry.listing.library_id}|${entry.listing.format}`;
 }
 
-export function entriesFor(shelf: ShelfFile, libraryId: string, channel: Channel): ShelfEntry[] {
+export function entriesFor(shelf: ShelfFile, libraryId: string, channel?: Channel): ShelfEntry[] {
   const rows: ShelfEntry[] = [];
   for (const title of shelf.titles) {
     for (const listing of title.listings) {
-      if (listing.library_id === libraryId && inChannel(listing.format, channel)) {
+      if (listing.library_id === libraryId && (!channel || inChannel(listing.format, channel))) {
         rows.push({ title, listing });
       }
     }
@@ -58,6 +56,7 @@ export interface RoomStats {
   fastest: ShelfEntry | null;
   gap: { ratio: number; libbyLonger: boolean } | null;
   fought: ShelfEntry | null;
+  foughtSingle: boolean;
 }
 
 export function roomStats(filtered: ShelfEntry[], libraryAll: ShelfEntry[]): RoomStats {
@@ -67,7 +66,8 @@ export function roomStats(filtered: ShelfEntry[], libraryAll: ShelfEntry[]): Roo
       .filter((entry) => entry.listing.holds_delta_7d > 0)
       .sort((a, b) => b.listing.holds_delta_7d - a.listing.holds_delta_7d)[0] ?? null;
   const singles = filtered.filter((entry) => entry.listing.copies_owned === 1);
-  const pool = singles.length ? singles : filtered;
+  const foughtSingle = singles.length > 0;
+  const pool = foughtSingle ? singles : filtered;
   const fought = pool.length
     ? [...pool].sort((a, b) => b.listing.holds_per_copy - a.listing.holds_per_copy || byWait(a, b))[0]
     : null;
@@ -95,7 +95,7 @@ export function roomStats(filtered: ShelfEntry[], libraryAll: ShelfEntry[]): Roo
       gap = { ratio: libbyMean / physicalMean, libbyLonger: libbyMean >= physicalMean };
     }
   }
-  return { longest, fastest, gap, fought };
+  return { longest, fastest, gap, fought, foughtSingle };
 }
 
 export function filterLedger(
@@ -103,22 +103,22 @@ export function filterLedger(
   query: string,
   pills: Set<PillId>,
   sort: SortKey,
+  mood = "",
 ): ShelfEntry[] {
   const needle = fold(query.trim());
   const genreOn = [...pills].filter((pill) => GENRE_PILLS.has(pill));
-  const formatOn = [...pills].filter((pill) => FORMAT_PILLS.has(pill));
+  const waitOn = [...pills].filter((pill) => WAIT_PILLS.has(pill));
   const rows = entries.filter((entry) => {
     if (needle && !fold(`${entry.title.title} ${entry.title.author}`).includes(needle)) return false;
     if (pills.has("surging") && entry.listing.holds_delta_7d < 8) return false;
     if (pills.has("shorter") && (entry.listing.wait_gap_weeks ?? 0) < 3) return false;
     if (genreOn.length && !genreOn.includes(entry.title.genre.toLowerCase() as PillId)) return false;
-    if (formatOn.length) {
-      const format = entry.listing.format;
-      const matches =
-        (formatOn.includes("ebook") && format === "libby_ebook") ||
-        (formatOn.includes("book") && format === "physical_book");
+    if (waitOn.length) {
+      const weeks = entry.listing.est_wait_weeks;
+      const matches = (waitOn.includes("quick") && weeks <= 6) || (waitOn.includes("long") && weeks >= 16);
       if (!matches) return false;
     }
+    if (mood && entry.title.mood !== mood) return false;
     return true;
   });
   return rows.sort((a, b) => {
@@ -127,63 +127,6 @@ export function filterLedger(
     if (sort === "ratio") return b.listing.holds_per_copy - a.listing.holds_per_copy || byWait(a, b);
     return byWait(a, b);
   });
-}
-
-export interface TastePair {
-  title: TitleRecord;
-  format: FormatId;
-  listingA: Listing;
-  listingB: Listing;
-  gap: number;
-}
-
-export interface MoodShare {
-  mood: string;
-  share: number;
-}
-
-export function tasteWars(
-  shelf: ShelfFile,
-  libraryA: string,
-  libraryB: string,
-  channel: Channel,
-): { aSide: TastePair[]; bSide: TastePair[]; moodA: MoodShare[]; moodB: MoodShare[] } {
-  const pairs: TastePair[] = [];
-  for (const title of shelf.titles) {
-    if (title.lonely) continue;
-    const left = title.listings.filter((listing) => listing.library_id === libraryA && inChannel(listing.format, channel));
-    const right = title.listings.filter((listing) => listing.library_id === libraryB && inChannel(listing.format, channel));
-    let chosen: TastePair | null = null;
-    for (const listingA of left) {
-      const listingB = right.find((listing) => listing.format === listingA.format);
-      if (!listingB) continue;
-      const gap = listingA.holds_per_copy - listingB.holds_per_copy;
-      if (!chosen || Math.abs(gap) > Math.abs(chosen.gap)) {
-        chosen = { title, format: listingA.format, listingA, listingB, gap };
-      }
-    }
-    if (chosen && Math.abs(chosen.gap) >= 0.5) pairs.push(chosen);
-  }
-  return {
-    aSide: pairs.filter((pair) => pair.gap > 0).sort((a, b) => b.gap - a.gap).slice(0, 4),
-    bSide: pairs.filter((pair) => pair.gap < 0).sort((a, b) => a.gap - b.gap).slice(0, 4),
-    moodA: moodShares(entriesFor(shelf, libraryA, channel)),
-    moodB: moodShares(entriesFor(shelf, libraryB, channel)),
-  };
-}
-
-function moodShares(entries: ShelfEntry[]): MoodShare[] {
-  const totals = new Map<string, number>();
-  let sum = 0;
-  for (const entry of entries) {
-    if (entry.title.lonely) continue;
-    totals.set(entry.title.mood, (totals.get(entry.title.mood) ?? 0) + entry.listing.active_holds);
-    sum += entry.listing.active_holds;
-  }
-  return [...totals.entries()]
-    .map(([mood, holds]) => ({ mood, share: sum ? holds / sum : 0 }))
-    .sort((a, b) => b.share - a.share)
-    .slice(0, 5);
 }
 
 export function lonelyDesk(shelf: ShelfFile, libraryId: string, channel: Channel): ShelfEntry[] {
@@ -208,7 +151,7 @@ export function lonelyDesk(shelf: ShelfFile, libraryId: string, channel: Channel
 export function bestInChannel(
   title: TitleRecord,
   libraryId: string,
-  channel: "libby" | "physical",
+  channel: Channel,
 ): Listing | null {
   const rows = title.listings.filter(
     (listing) => listing.library_id === libraryId && inChannel(listing.format, channel),

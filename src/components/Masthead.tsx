@@ -3,9 +3,8 @@ import type { Channel, LibraryInfo } from "../types";
 import { shelvedLabel } from "../format";
 
 const CHANNELS: { id: Channel; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "libby", label: "Libby" },
-  { id: "physical", label: "Physical Books" },
+  { id: "physical", label: "Physical Book" },
+  { id: "libby", label: "eBook" },
 ];
 
 interface MastheadProps {
@@ -26,7 +25,7 @@ export function Masthead({
   onChannel,
 }: MastheadProps) {
   const library = libraries.find((item) => item.id === libraryId) ?? libraries[0];
-  const showFootnote = Boolean(library?.libby_footnote) && channel !== "physical";
+  const showFootnote = Boolean(library?.libby_footnote) && channel === "libby";
   const channelIndex = Math.max(0, CHANNELS.findIndex((item) => item.id === channel));
 
   function onTabKey(event: KeyboardEvent) {
@@ -75,7 +74,6 @@ export function Masthead({
           >
             <span className="tab-index">{String(index + 1).padStart(2, "0")}</span>
             <span className="tab-name">{item.tab_label}</span>
-            <span className="tab-host">{item.libby_key}</span>
             <span className="punch" aria-hidden="true" />
           </button>
         ))}
